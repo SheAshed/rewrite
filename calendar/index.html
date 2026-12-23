@@ -11,10 +11,8 @@
   body { margin:0; background:#fff; color:var(--ink); font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; }
   main { max-width:560px; margin:0 auto; }
   header { background:var(--brand); color:var(--brand-ink); }
-  header div { max-width:560px; margin:0 auto; padding:6px 12px 5px; text-align:center; }
-  header p { margin:0; font-size:12px; line-height:1.4; }
-  h1 { margin:0; font-size:18px; line-height:1.35; white-space:nowrap; }
-  h1 small { font-size:12px; font-weight:400; margin-right:8px; }
+  header div { max-width:560px; margin:0 auto; padding:4px 12px; text-align:center; }
+  header p { margin:0; font-size:13px; line-height:1.4; }
   .legend { margin:8px 12px 0; padding:0; list-style:none; display:flex; justify-content:center; gap:4px 12px; flex-wrap:wrap; font-size:13px; line-height:1.5; }
   .legend li { white-space:nowrap; }
   .legend b { font-size:16px; margin-right:2px; }
@@ -30,20 +28,19 @@
   thead th span { font-size:12px; }
   thead th.sat { color:#1a57ad; }
   /* 1行の高さ：画面に14行が収まるように合わせる（30〜42px） */
-  tbody th { height:clamp(30px, calc((100vh - 146px) / 14), 42px); height:clamp(30px, calc((100dvh - 146px) / 14), 42px); font-size:14px; font-weight:600; background:#f5fbf9; }
+  tbody th { height:clamp(30px, calc((100vh - 121px) / 14), 42px); height:clamp(30px, calc((100dvh - 121px) / 14), 42px); font-size:14px; font-weight:600; background:#f5fbf9; }
   td { padding:0; font-size:20px; font-weight:700; line-height:1; background:#e4e6e5; color:#5c615e; }
   .m0 { color:#1b6b4a; } td.m0 { background:#e3f6ee; }
   .m1 { color:#96590a; } td.m1 { background:#fff6e3; }
   .m2 { color:#6b706d; } td.m2 { background:#fff; }
   .m3 { color:#4d6485; } td.m3 { background:#f1f4f9; }
-  td.rest { font-size:13px; font-weight:400; }
+  td.rest { font-size:12px; white-space:nowrap; font-weight:400; }
   @media (max-width:350px) { thead th { font-size:13px; letter-spacing:-.03em; } .nav strong { font-size:16px; } }
   .foot { margin:6px 16px 24px; font-size:14px; line-height:1.7; }
 </style>
 </head>
 <body>
 <header><div>
-  <h1><small>個別指導塾リライト</small>空きコマカレンダー</h1>
   <p id="updated"></p>
 </div></header>
 <main id="main" hidden>
@@ -83,7 +80,7 @@ function draw() {
     var m = D.first + r * D.step, row = el('tr');
     var th = el('th', Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2)); th.scope = 'row'; row.appendChild(th);
     days.forEach(function (d) {
-      if (d.closed) row.appendChild(el('td', r === 0 ? '休み' : '', 'rest'));
+      if (d.closed) row.appendChild(el('td', r === 0 ? (d.closed === true ? '休み' : d.closed) : '', 'rest'));
       else row.appendChild(el('td', d.cells[r], d.cells[r] ? 'm' + MARKS.indexOf(d.cells[r]) : ''));
     });
     return row;
