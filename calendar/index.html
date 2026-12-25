@@ -53,7 +53,7 @@
   <ul class="legend">
     <li><b class="m0">○</b>空きあり</li><li><b class="m1">△</b>要相談</li><li><b class="m2">×</b>空きなし</li><li><b class="m3">□</b>準備中</li>
   </ul>
-  <p class="foot">時刻は授業の開始時刻です（1回60分）。20:30は21:00までの30分の空きです。<br>最終更新時点の空き状況です。入れ違いで変わっている場合があります。<br>ご希望の日時は、公式LINEでお知らせください。</p>
+  <p class="foot">1マスは30分です。授業は1回60分なので、2マス続けて空いている時間をお選びください。<br>最終更新時点の空き状況です。入れ違いで変わっている場合があります。<br>ご希望の日時は、公式LINEでお知らせください。</p>
 </main>
 <script>
 // 日付・時刻・記号・最終更新だけを読む
@@ -69,7 +69,7 @@ function draw() {
   $('prev').disabled = w === 0;
   $('next').disabled = w === D.weeks.length - 1;
 
-  var tr = el('tr'), c = el('th', '開始'); c.scope = 'col'; tr.appendChild(c);
+  var tr = el('tr'), c = el('th', '時刻'); c.scope = 'col'; tr.appendChild(c);
   days.forEach(function (d, i) {
     var th = el('th', d.md, i === 5 ? 'sat' : ''); th.scope = 'col';
     th.appendChild(el('br')); th.appendChild(el('span', WD.charAt(i))); tr.appendChild(th);
